@@ -1,0 +1,9 @@
+{
+  "name": "schoolsphere-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A lightweight full-stack school management system demo.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

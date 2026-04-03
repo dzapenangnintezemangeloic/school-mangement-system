@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SchoolSphere | School Management System</title>
+  <meta
+    name="description"
+    content="A modern school management system with admissions, role-based portals, messaging, announcements, and fee tracking."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Outfit:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#home">
+        <span class="brand-mark">S</span>
+        <span>
+          <strong id="school-name">SchoolSphere Academy</strong>
+          <small id="school-meta">Digital-first school operations</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav class="nav" id="primary-nav">
+        <a href="#portal">Portal</a>
+        <a href="#workspace">Workspace</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#launch">Launch</a>
+      </nav>
+
+      <a class="button button-ghost desktop-only" href="#portal">Open Demo</a>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">A real working demo for a new school starting from scratch</p>
+          <h1>Admissions, staff coordination, parent updates, and student access in one online system.</h1>
+          <p class="hero-text">
+            This version goes beyond design. It includes live sign-in, seeded school records,
+            dashboard data, announcements, admissions requests, message posting, and fee tracking.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button" href="#portal">Sign In To Portal</a>
+            <a class="button button-ghost" href="#admissions">Submit Admission</a>
+          </div>
+
+          <div class="hero-metrics">
+            <article class="metric-card">
+              <strong>4</strong>
+              <span>Demo user roles</span>
+            </article>
+            <article class="metric-card">
+              <strong>5</strong>
+              <span>Live school modules</span>
+            </article>
+            <article class="metric-card">
+              <strong>1</strong>
+              <span>Shared communication hub</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <article class="floating-card accent-card">
+            <span class="pill pill-live">Live Demo</span>
+            <h2>What staff can do now</h2>
+            <ul class="detail-list light-list">
+              <li>Sign in as admin, teacher, parent, or student</li>
+              <li>Post internal announcements with role-based visibility</li>
+              <li>Send role-targeted messages through the portal</li>
+              <li>Review admissions and fee records from the dashboard</li>
+            </ul>
+          </article>
+
+          <article class="floating-card secondary-card">
+            <p class="panel-label">Starter Modules</p>
+            <div class="mini-grid">
+              <div><strong>Admissions</strong><span>Online inquiry intake</span></div>
+              <div><strong>Finance</strong><span>Fee balance tracking</span></div>
+              <div><strong>Comms</strong><span>Announcements and messages</span></div>
+              <div><strong>Portal</strong><span>Role-based dashboard</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="feature-strip">
+        <article class="feature-card">
+          <p class="card-kicker">Operations</p>
+          <h3>School leadership gets one command center</h3>
+          <p>Admins can review applications, fee records, announcements, and portal activity.</p>
+        </article>
+        <article class="feature-card">
+          <p class="card-kicker">Teaching</p>
+          <h3>Teachers stay connected to learners and families</h3>
+          <p>Classroom communication and updates stay organized in a single online workspace.</p>
+        </article>
+        <article class="feature-card">
+          <p class="card-kicker">Parents</p>
+          <h3>Families see fees, updates, and school notices</h3>
+          <p>Parents can check balances, read notices, and reach school staff quickly.</p>
+        </article>
+        <article class="feature-card">
+          <p class="card-kicker">Students</p>
+          <h3>Students access school information clearly</h3>
+          <p>Students can stay aware of notices, tasks, and school-wide communication.</p>
+        </article>
+      </section>
+
+      <section class="portal-section" id="portal">
+        <div class="section-heading">
+          <p class="eyebrow">Live Portal Demo</p>
+          <h2>Use the demo accounts below to enter the system.</h2>
+          <p>
+            This starter includes working backend routes and persistent demo data. Log in with any
+            seeded role to explore what that user can see and do.
+          </p>
+        </div>
+
+        <div class="portal-grid">
+          <article class="panel auth-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-label">Sign In</p>
+                <h3>Portal access</h3>
+              </div>
+              <span class="pill pill-soft">Demo Mode</span>
+            </div>
+
+            <div class="demo-users" id="demo-users"></div>
+
+            <form id="login-form" class="stack-form">
+              <label>
+                <span>Email</span>
+                <input id="login-email" name="email" type="email" placeholder="admin@schoolsphere.edu" required>
+              </label>
+              <label>
+                <span>Password</span>
+                <input id="login-password" name="password" type="password" placeholder="Enter password" required>
+              </label>
+              <button class="button" type="submit">Login</button>
+            </form>
+
+            <div class="session-box" id="session-box">
+              <p class="panel-label">Current Session</p>
+              <h3 id="session-user">Not signed in</h3>
+              <p id="session-role" class="muted-copy">Use a demo account to open the live workspace.</p>
+              <button class="button button-ghost" id="logout-button" type="button" disabled>Logout</button>
+            </div>
+
+            <p class="feedback" id="auth-feedback" aria-live="polite"></p>
+          </article>
+
+          <article class="panel intro-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-label">Portal Access Preview</p>
+                <h3>What unlocks after sign-in</h3>
+              </div>
+            </div>
+
+            <div class="intro-list">
+              <article>
+                <strong>Admin dashboard</strong>
+                <p>Pending admissions, fee overview, latest messages, and announcement control.</p>
+              </article>
+              <article>
+                <strong>Teacher dashboard</strong>
+                <p>Class communication, notices, lesson priorities, and role-specific outreach.</p>
+              </article>
+              <article>
+                <strong>Parent dashboard</strong>
+                <p>Linked student records, invoice status, school notices, and direct messaging.</p>
+              </article>
+              <article>
+                <strong>Student dashboard</strong>
+                <p>School updates, term performance, focus items, and communication visibility.</p>
+              </article>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace-section" id="workspace">
+        <div class="section-heading">
+          <p class="eyebrow">Working Dashboard</p>
+          <h2>Role-based data updates after sign-in.</h2>
+          <p>
+            The cards below refresh from the backend. Posting messages, announcements, admissions,
+            and demo payments updates the stored school data.
+          </p>
+        </div>
+
+        <div class="workspace-empty" id="workspace-empty">
+          <h3>Portal locked</h3>
+          <p>Sign in with one of the demo accounts to open the live dashboard modules.</p>
+        </div>
+
+        <div class="workspace-content is-hidden" id="workspace-content">
+          <div class="workspace-top">
+            <div>
+              <p class="panel-label" id="dashboard-role">Role dashboard</p>
+              <h3 id="dashboard-title">Welcome</h3>
+              <p id="dashboard-subtitle" class="muted-copy"></p>
+            </div>
+
+            <div class="workspace-actions">
+              <span class="pill" id="term-pill">Term</span>
+              <button class="button button-ghost" id="refresh-button" type="button">Refresh Data</button>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="stats-grid"></div>
+
+          <div class="workspace-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-label">Announcements</p>
+                  <h3>School bulletin</h3>
+                </div>
+                <span class="pill pill-soft" id="announcement-scope">Visible notices</span>
+              </div>
+
+              <div class="collection-list" id="announcements-list"></div>
+
+              <form id="announcement-form" class="stack-form compact-form is-hidden">
+                <label>
+                  <span>Title</span>
+                  <input id="announcement-title" name="title" type="text" maxlength="70" placeholder="Exam week update">
+                </label>
+                <label>
+                  <span>Body</span>
+                  <textarea id="announcement-body" name="body" rows="3" maxlength="220" placeholder="Share an announcement for parents, students, or staff."></textarea>
+                </label>
+                <label>
+                  <span>Audience</span>
+                  <select id="announcement-audience" name="audience"></select>
+                </label>
+                <button class="button" type="submit">Post Announcement</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-label">Messages</p>
+                  <h3>Communication stream</h3>
+                </div>
+                <span class="pill pill-soft">Role filtered</span>
+              </div>
+
+              <div class="collection-list" id="messages-list"></div>
+
+              <form id="message-form" class="stack-form compact-form">
+                <label>
+                  <span>Audience</span>
+                  <select id="message-audience" name="audience"></select>
+                </label>
+                <label>
+                  <span>Message</span>
+                  <textarea id="message-body" name="message" rows="3" maxlength="180" placeholder="Write a message for the school community."></textarea>
+                </label>
+                <button class="button" type="submit">Send Message</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-label">Role Focus</p>
+                  <h3 id="spotlight-title">Priority board</h3>
+                </div>
+              </div>
+
+              <p id="spotlight-description" class="muted-copy"></p>
+              <div class="focus-columns">
+                <div>
+                  <p class="panel-label">Tasks</p>
+                  <ul class="detail-list" id="tasks-list"></ul>
+                </div>
+                <div>
+                  <p class="panel-label">Highlights</p>
+                  <ul class="detail-list" id="spotlight-list"></ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-label">Admissions Queue</p>
+                  <h3>Application tracking</h3>
+                </div>
+                <span class="pill pill-soft" id="admissions-badge">Admin review</span>
+              </div>
+
+              <div class="collection-list" id="admissions-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-label">Finance Center</p>
+                  <h3>Invoices and payments</h3>
+                </div>
+                <span class="pill pill-soft" id="fees-badge">Role visibility</span>
+              </div>
+
+              <div class="collection-list" id="fees-list"></div>
+
+              <form id="payment-form" class="stack-form compact-form is-hidden">
+                <label>
+                  <span>Select invoice</span>
+                  <select id="payment-fee-id" name="feeId"></select>
+                </label>
+                <label>
+                  <span>Amount</span>
+                  <input id="payment-amount" name="amount" type="number" min="1000" step="1000" placeholder="50000">
+                </label>
+                <button class="button" type="submit">Record Demo Payment</button>
+              </form>
+            </article>
+          </div>
+
+          <p class="feedback" id="workspace-feedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="admissions-section" id="admissions">
+        <div class="section-heading">
+          <p class="eyebrow">Public Admissions Form</p>
+          <h2>Families can submit interest online before school opening.</h2>
+          <p>
+            This section is public so a new school can begin collecting admission requests from
+            parents even before a full admissions office is established.
+          </p>
+        </div>
+
+        <div class="admissions-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-label">Apply Now</p>
+                <h3>Admission request</h3>
+              </div>
+              <span class="pill">Public Access</span>
+            </div>
+
+            <form id="admission-form" class="stack-form">
+              <label>
+                <span>Guardian name</span>
+                <input id="guardian-name" name="guardianName" type="text" maxlength="70" required>
+              </label>
+              <label>
+                <span>Student name</span>
+                <input id="student-name" name="studentName" type="text" maxlength="70" required>
+              </label>
+              <label>
+                <span>Email</span>
+                <input id="guardian-email" name="email" type="email" required>
+              </label>
+              <label>
+                <span>Applying for class</span>
+                <input id="class-level" name="classLevel" type="text" maxlength="40" placeholder="Creche, Grade 4, JSS 1" required>
+              </label>
+              <label>
+                <span>Notes</span>
+                <textarea id="admission-notes" name="notes" rows="4" maxlength="240" placeholder="Tell the school what support or information you need."></textarea>
+              </label>
+              <button class="button" type="submit">Submit Application</button>
+            </form>
+
+            <p class="feedback" id="admission-feedback" aria-live="polite"></p>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-label">School Readiness</p>
+                <h3>Why this matters for a new school</h3>
+              </div>
+            </div>
+
+            <ul class="detail-list">
+              <li>Collect parent interest before full resumption</li>
+              <li>Keep admission requests stored in one place</li>
+              <li>Allow administrators to review and approve applicants online</li>
+              <li>Create a strong first impression for new families</li>
+            </ul>
+
+            <div class="public-notices" id="public-announcements"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="launch-section" id="launch">
+        <div class="section-heading">
+          <p class="eyebrow">Current Build Status</p>
+          <h2>The system is now a functional demo, not just a design concept.</h2>
+          <p>
+            It already supports login, stored records, admissions intake, announcements, messages,
+            and demo fee updates. The next phase would add production authentication, a real
+            database, and deployment to a live hosted URL.
+          </p>
+        </div>
+
+        <div class="launch-grid">
+          <article class="panel">
+            <h3>Finished in this version</h3>
+            <ul class="detail-list">
+              <li>Working backend API using Node only</li>
+              <li>Persistent JSON data for users, admissions, fees, and communication</li>
+              <li>Role-based portal behavior after login</li>
+              <li>Public admissions application form</li>
+            </ul>
+          </article>
+
+          <article class="panel">
+            <h3>Best next production upgrades</h3>
+            <ul class="detail-list">
+              <li>Password hashing and secure session storage</li>
+              <li>PostgreSQL or MySQL database integration</li>
+              <li>Email, SMS, and payment gateway connections</li>
+              <li>Deployment to Render, Railway, or another Node host</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
